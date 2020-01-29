@@ -11,6 +11,8 @@ To begin, you will need:
   
 **Step 1:**  **Create SharePoint site**
 
+Please ignore this step if you already have a Office365Group having teachers as group members. You can continue from Step-2
+
 1. Open Teams desktop app or open [https://teams.microsoft.com/go#](https://teams.microsoft.com/go#) 
 
 2. Click on the **Teams** tab in the left menu bar.
@@ -57,7 +59,7 @@ Create a new list in the same site you created in Step 1. Follow the steps outli
 |Name of Column|Type|Comment|
 |---|---|---|
 |LessonId|Single line of text|Unique value for each session|
-|ClassId|Single line of text|Microsoft teams unique id of class (Team)|
+|ClassId|Single line of text|Microsoft Teams Team id of class|
 |LessonDate|Date|Lesson date|
 |StartTime|Single line of text|Start time of lesson|
 |EndTime|Single line of text|End time of lesson|
@@ -65,7 +67,6 @@ Create a new list in the same site you created in Step 1. Follow the steps outli
 |TeacherEmailAlias|Single line of text|Email alias of teacher|
 |StartTimeNumber|Number|Start time in number to calculate lesson duration and comparison|
 |EndTimeNumber|Number|End time in number to calculate lesson duration and comparison|
-
   
 4. After creating columns in list, go to your site by clicking on your site name.
 
@@ -75,20 +76,18 @@ Create a new list in the same site you created in Step 1. Follow the steps outli
 
 |Name Of Column|Type|Comment|
 |---|---|---|
-|StudentLessonUniqueId|Single line of text|Guid of each attendance taken for student|
+|StudentLessonUniqueId|Single line of text|Unique id of each attendance taken for student|
 |LessonId|Single line of text|Unique id of lesson|
-|Date|Date|Lesson date|
-|Attendance|Single line of text|Attendance for each student i.e. present, absent, late, excused|
+|LessonDate|Date|Lesson date|
+|Attendance|Single line of text|Attendance for each student i.e. Present, Absent, Late or Excused|
 |StudentEmailId|Single line of text|Email id of student|
 |Notes|Single line of text|Note for each taken attendance|
 |AttendanceTakenBy|Single line of text|Teacher email id who took attendance|
-|ClassId|Single line of text|Class Id for which attendance is taken|
-|StartTime|Single line of text|Start time of lesson for which attendance is taken|
-|EndTime|Single line of text|End time of lesson for which attendance is taken|
+|ClassId|Single line of text|Microsoft Teams Team id of class|
+|StartTime|Single line of text|Start time of lesson|
+|EndTime|Single line of text|End time of lesson|
 |StudentName|Single line of text|Student name of the particular class|
 |ClassName|Single line of text|Name of the class|
-
-  
 
 **Step 3: Run PowerShell script to create AAD group and add teachers in the group**
 
@@ -241,22 +240,18 @@ Edit SharePoint DataSource.
 4. Once the app opens, in the horizontal menu, click on **View** and select **Data sources**.
 
 
-5. Click on the 3 dots (Options) for SharePoint data sources **AttendanceRecord** and **SessionMetaData** and click on remove. You have to add the list which you have created in SharePoint in Step 2.
 
-  ![RemoveSharePointDataSources](/Wiki/Images/14_RemoveSharepointDataSources.PNG)
-
-
-6. Go to View menu item and select Data sources. Search for SharePoint, select it and click on Add Connection.
+5.  Search for SharePoint and select it.
 
  ![selectSharePointdatasource](/Wiki/Images/6_selectsharepoint.png)
 
   
-7. Enter the newly created SharePoint URL in pop-up window.
+6. Enter the newly created SharePoint URL in pop-up window.
 
 ![SharePointDatasource](/Wiki/Images/SharepointDatasource_1.PNG)
 
   
-8. Choose SessionMetaData, AttendanceRecord lists and select connect.
+7. Choose SessionMetaData, AttendanceRecord lists and select connect.
 
 ![chooseCreatedList](/Wiki/Images/chooseList.png)
 
