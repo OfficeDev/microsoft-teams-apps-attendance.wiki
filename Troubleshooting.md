@@ -1,10 +1,10 @@
-## Troubleshooting
+# General template issues
 
-**General template issues**
+**Generic possible issues**
 
 There are certain issues that can arise that are common to many of the app templates based on Power Apps.
 
-**Problems deploying to other tenant**
+**Problems deploying to a tenant**
 
 **1. Cannot find the data source “Datasourcename”.**
 
@@ -18,4 +18,4 @@ There are certain issues that can arise that are common to many of the app templ
 
 **Didn't find your problem here?**
 
-Please, report the issue [here](https://github.com/OfficeDev/microsoft-teams-<<ToDo>>/issues/new)
+Please, report the issue [here](https://github.com/OfficeDev/microsoft-teams-apps-attendance/issues/new)
