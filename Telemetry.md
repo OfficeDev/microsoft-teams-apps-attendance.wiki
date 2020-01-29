@@ -5,7 +5,7 @@ Power Apps have an experimental advanced tools tab in it which monitors all the 
 - Edit the Power App and click on the advanced tools symbol in the vertical menu on the left.
 - Click on Open monitor which will open the page with tracking of events.
 
-Monitor tracks the following: 
+The Activity monitor tracks the following actions: 
 
 - Click event.
 - Data refresh.
