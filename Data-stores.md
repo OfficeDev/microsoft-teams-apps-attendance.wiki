@@ -25,7 +25,7 @@ SessionMetadata stores the detail of session information in terms of Class name,
 
 **AttendanceRecord**
 
-AttendanceRecord list stores the attendance record of each student. A new entry is added for each student per class to uniquely identify their status. The list also includes the teacher who has taken the attendance. 
+AttendanceRecord list stores the attendance record of each student. A new entry is added for each student per class to uniquely identify their status and teacher who took the attendance.  
 
 |Name Of Column|Type|Comment|
 |---|---|---|
