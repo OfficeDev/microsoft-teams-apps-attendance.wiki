@@ -1,15 +1,3 @@
-
----
-page_type: sample
-languages:
-- csharp
-products:
-- office-teams
-description: Attendance app allows Teachers to mark and edit attendance for a class
-urlFragment: microsoft-teams-apps-<<To-Do>>
----
-
-
 **Attendance App Template**
 | [Documentation](/wiki/Solution-overview.md) | [Deployment guide](/wiki/Deployement-guide.md) | [Architecture](/wiki/Solution-overview.md) |
 | ---- | ---- | ---- |
