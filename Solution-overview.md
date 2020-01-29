@@ -21,8 +21,8 @@ In Attendance app, we are using the following connectors:
 
 **There are two types of user roles for the underlying SharePoint site**
 
-1. App Owners: App owners will create the SharePoint list and provide appropriate access to teachers. 
-2. App Members: All teachers who use the app will be App members and be able to perform read/write operations on the SharePoint lists
+- App Owners: App owners will create the SharePoint list and provide appropriate access to teachers. 
+- App Members: All teachers who use the app will be App members and be able to perform read/write operations on the SharePoint lists
 
 Attendance app has two pages:
 
@@ -34,10 +34,10 @@ In this page, Teachers can mark and record attendance for a class that they cond
 - Summarized metrics for the class, date and time
 - A detailed attendance view of each student who is part of the class
 
-[[/images/TakeAttendance.PNG|TakeAttendance]]
+[[/Images/TakeAttendance.png|Take attendance page]]
 
 **Historic Attendance**
 
 In this page, Teachers can view a summarized historic attendance report for a class that they conduct from the current date up to 365 in the past. The page will contain consolidated metrics and student records for the selected duration. Teachers will be able to export entire class attendance records or can opt to export individual student records for the selected duration.
 
-![TakeAttendance](/Wiki/Images/HistoricAttendance.PNG)
+[[/Images/HistoricAttendance.png|Historic attendance page]]
