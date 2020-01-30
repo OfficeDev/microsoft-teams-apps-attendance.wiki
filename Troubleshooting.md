@@ -18,4 +18,6 @@ There are certain issues that can arise that are common to many of the app templ
 
 **Didn't find your problem here?**
 
+**3. Performance slow. The app may slow down if the team roster is large enough. This is a known issue in Power Apps. Here are a few things you can try:
+
 Please, report the issue [here](https://github.com/OfficeDev/microsoft-teams-apps-attendance/issues/new)

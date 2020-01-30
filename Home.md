@@ -2,7 +2,7 @@
 
 Attendance app is designed to be used in a typical classroom scenario with a teacher and a group of students. The app will help teachers to record and save attendance of students in a clear and concise way rather than the traditional pen and paper attendance method. 
 Teachers can mark or edit attendance for the current date or for up to 30 days in the past and view summarized attendance reports of a class or a student.
-It is built using Power Apps as a platform.
+It is built using Power Apps as a platform and available to bring within your Teams environment.
 
 Attendance app has two tabs:
 
