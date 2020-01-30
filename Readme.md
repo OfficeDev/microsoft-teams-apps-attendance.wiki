@@ -1,30 +1,31 @@
 **Attendance App Template**
-| [Documentation](/wiki/Solution-overview.md) | [Deployment guide](/wiki/Deployement-guide.md) | [Architecture](/wiki/Solution-overview.md) |
+
+| [Documentation](https://github.com/OfficeDev/microsoft-teams-apps-attendance/wiki) | [Deployment guide](https://github.com/OfficeDev/microsoft-teams-apps-attendance/wiki/Deployment-guide) | [Architecture](https://github.com/OfficeDev/microsoft-teams-apps-attendance/wiki/Solution-overview) |
 | ---- | ---- | ---- |
 
 Attendance app is designed to be used in a typical classroom scenario with a teacher and a group of students. The app will help teachers to record and save attendance of students in a clear and concise way rather than the traditional pen and paper attendance method. 
-Teachers can mark or edit attendance for the current day or for upto 30 days in the past and view summarized attendance reports of a class or a student.
-It is built by leveraging the capabilities offered by Power Apps.
+Teachers can mark or edit attendance for the current date or for up to 30 days in the past and view summarized attendance reports of a class or a student.
+It is built using Power Apps as a platform.
 
-Attendance App has two modules :
+Attendance app has two tabs:
 
 **Take Attendance**
 
-Teachers can mark or edit attendance for the current day or for upto 30 days in the past. It comprises of 3 sections:
+In this tab, Teachers can mark and record attendance for a class that they conduct for the current date or up to 30 days in the past. The tab comprises of 3 sections:. It comprises of 3 sections:
  - Input fields
  - Summarized metrics of the class
  - A detailed attendance view of each student who is a part of the class
 
-![TakeAttendance](/Wiki/Images/TakeAttendance.PNG)
+[[/Images/TakeAttendance.png|Take attendance page]]
 
 **Historic Attendance**
 
-Teachers can view a summarized read-only attendance report for any class for which attendance has been recorded. The attendance record can be for the current date or for a date going back upto 365 days in the past. They will also have the option to export attendance details for a student or for the entire class for the selected duration.
+In this tab, Teachers can view a summarized historic attendance report for a class that they conduct from the current date up to 365 in the past. The page will contain consolidated metrics and student records for the selected duration. Teachers will be able to export entire class attendance records or can opt to export individual student records for the selected duration.
 
-![TakeAttendance](/Wiki/Images/HistoricAttendance.PNG)
+[[/Images/HistoricAttendance.png|Historic attendance page]]
 
 ## Legal Notices
-Please read the license terms applicable to this template [here](https://github.com/OfficeDev/<<To-Do>>/blob/master/LICENSE). In addition to these terms, you agree to the following:
+Please read the license terms applicable to this template [here](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/LICENSE). In addition to these terms, you agree to the following:
 
 You are responsible for complying with all applicable privacy and security regulations, as well as all internal privacy and security policies of your company. You must also include your own privacy statement and terms of use for your app if you choose to deploy or share it broadly.
 
@@ -34,14 +35,14 @@ Any Microsoft trademarks and logos included in this repository are property of M
 
 
 ## Getting Started
-Begin with the [Solution overview](https://github.com/OfficeDev/<<To-Do>>/wiki/Solution-Overview) to read about what the app does and how it works.
+Begin with the [Solution overview](https://github.com/OfficeDev/microsoft-teams-apps-attendance/wiki/Solution-Overview) to read about what the app does and how it works.
 
-When you're ready to try out Attendance Power App, follow the steps in the [Deployment guide](https://github.com/OfficeDev/<<To-Do>>/wiki/Deployment-Guide).
+When you're ready to try out Attendance Power App, follow the steps in the [Deployment guide](https://github.com/OfficeDev/microsoft-teams-apps-attendance/wiki/Deployment-Guide).
 
 ## Feedback
 Thoughts? Questions? Ideas? Share them with us on [Teams UserVoice](https://microsoftteams.uservoice.com/forums/555103-public)!
 
-Please report bugs and other code issues [here](https://github.com/OfficeDev/microsoft-teams-<<ToDo>>/blob/master/LICENSE).
+Please report bugs and other code issues [here](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/LICENSE).
 
 ## Contributing
 
