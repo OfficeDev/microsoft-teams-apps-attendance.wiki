@@ -9,8 +9,10 @@ To begin, you will need:
 - A copy of the Attendance app zip package ([https://github.com/OfficeDev/microsoft-teams-apps-attendance](https://github.com/OfficeDev/microsoft-teams-apps-attendance))
 
   
-**Step 1:**  **Create Team and get SharePoint site**
-Please ignore this step if you already have a Team of teachers as group members then please skip Step 1 and continue with Step 2. 
+**Step 1:**  **Create New Team**
+
+Please ignore this step if you already have a Team of staff members. You can continue with Step 2 to create SharePoint lists associated with Team.  
+
 1. Open Teams desktop app or open [https://teams.microsoft.com/go#](https://teams.microsoft.com/go#) 
 2. Click on the **Teams** tab in the left menu bar.
 3. Click on Join or create team button.
