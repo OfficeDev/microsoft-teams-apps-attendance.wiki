@@ -8,7 +8,7 @@ Attendance app has two tabs:
 
 **Take Attendance**
 
-In this tab, Teachers can mark and record attendance for a class that they conduct for the current date or up to 30 days in the past. The tab comprises of 3 sections:. It comprises of 3 sections:
+In this tab, Teachers can mark and record attendance for a class that they conduct for the current date or up to 30 days in the past. The tab comprises of 3 sections:
  - Input fields
  - Summarized metrics of the class
  - A detailed attendance view of each student who is a part of the class
