@@ -17,7 +17,7 @@ In this tab, Teachers can mark and record attendance for a class that they condu
 
 **Historic Attendance**
 
-In this tab, Teachers can view a summarized historic attendance report for a class that they conduct from the current date up to 365 in the past. The page will contain consolidated metrics and student records for the selected duration. Teachers will be able to export entire class attendance records or can opt to export individual student records for the selected duration.
+In this tab, Teachers can view a consolidated historic attendance report for classes conducted in the specified date range. Teachers will be able to export attendance records for the entire class or can opt to export individual student records for the selected duration.
 
 [[/Images/HistoricAttendance.png|Historic attendance page]]
 
