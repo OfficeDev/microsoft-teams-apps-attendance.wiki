@@ -1,5 +1,3 @@
-# Best practices
-
 **Managing user expectations**:
  1. The attendance records are being stored in SharePoint lists
  2. The app installer will have to setup the SharePoint site and lists and provide relevant permissions to the users of the app (teachers) as a prerequisite.
