@@ -13,13 +13,13 @@ In this tab, Teachers can mark and record attendance for a class that they condu
  - Summarized metrics of the class
  - A detailed attendance view of each student who is a part of the class
 
-[[/Images/Readme-1.png|Take attendance page]]
+[[/Images/Attendance_Readme_01.png|Take attendance page]]
 
 **Historic Attendance**
 
 In this tab, Teachers can view a consolidated historic attendance report for classes conducted in the specified date range. Teachers will be able to export attendance records for the entire class or can opt to export individual student records for the selected duration.
 
-[[/Images/Readme-2.png|Historic attendance page]]
+[[/Images/Attendance_Readme_02.png|Historic attendance page]]
 
 - [Solution overview](Solution-Overview)
 
