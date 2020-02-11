@@ -6,7 +6,7 @@ To begin, you will need:
 - Power Automate
 - SharePoint
 - Office 365
-- A copy of the Attendance app zip package ([https://github.com/OfficeDev/microsoft-teams-apps-attendance](https://github.com/OfficeDev/microsoft-teams-apps-attendance))
+- A copy of the Attendance app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp/AttendanceApp.zip)
 
   
 **Step 1:**  **Create New Team**
@@ -103,7 +103,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 
 1. Navigate to Power Apps. [Click here](https://make.powerapps.com)
 2. Click on Apps in the left side pane and click on Import canvas app
-3. Import the package zip file 
+3. Import the [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp/AttendanceApp.zip) zip file 
 4. Power App will redirect to details page.
 5. In package details page, click on **select during import** for SharePoint connection in **import setup** column. 
 
