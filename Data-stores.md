@@ -6,13 +6,13 @@ Attendance app uses Office 365 connectors to get teacher and students informatio
 
 Attendance app keeps the track of attendance using following 2 SharePoint lists:
 
-**SessionMetadata**
+**SessionMetaData**
 
-SessionMetadata stores the detail of session information in terms of Class name, timings and teacher email address. Every class conducted will be added as a new entry to uniquely identify lesson details.
+SessionMetaData stores the detail of session information in terms of Class name, timings and teacher email address. Every class conducted will be added as a new entry to uniquely identify lesson details.
 
 |Name of Column|Type|Comment|
 |---|---|---|
-|LessonId|Single line of text|Unique value for each class conducted|
+|Title|Single line of text|No need to create this column as it will be provided by default in SharePoint list. Unique value for each class conducted|
 |ClassId|Single line of text|Microsoft Teams Team id of class|
 |LessonDate|Date|Lesson date|
 |StartTime|Single line of text|Start time of class conducted|
@@ -29,7 +29,7 @@ AttendanceRecord list stores the attendance record of each student. A new entry 
 
 |Name Of Column|Type|Comment|
 |---|---|---|
-|StudentLessonUniqueId|Single line of text|Unique id of each attendance taken for student|
+|Title|Single line of text|No need to create this column as it will be provided by default in SharePoint list. Unique id of each attendance taken for student|
 |LessonId|Single line of text|Unique id of lesson|
 |LessonDate|Date|Lesson date|
 |Attendance|Single line of text|Attendance for each student i.e. Present, Absent, Late or Excused|
