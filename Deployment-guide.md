@@ -31,13 +31,13 @@ Navigate to SharePoint site and follow below steps to add new SharePoint list:
 1. Click on the new option on the left side of page and select List.
   [[/Images/createnewlist.png|createnewlist]]
  
-2. Add List name as **SessionMetadata (**Please use the name of the list and column name same as given here**)** and click on create. 
+2. Add List name as **SessionMetaData (**Please use the name of the list and column name same as given here**)** and click on create. 
   
-3. Add below columns under **SessionMetadata** list:
+3. Add below columns under **SessionMetaData** list:
 
 |Name of Column|Type|Comment|
 |---|---|---|
-|LessonId|Single line of text|Unique value for each session|
+|Title|Single line of text|No need to create this column as it will be provided by default in SharePoint list. Unique value for each session|
 |ClassId|Single line of text|Microsoft Teams Team id of class|
 |LessonDate|Date|Lesson date|
 |StartTime|Single line of text|Start time of lesson|
@@ -55,7 +55,7 @@ Navigate to SharePoint site and follow below steps to add new SharePoint list:
 
 |Name Of Column|Type|Comment|
 |---|---|---|
-|StudentLessonUniqueId|Single line of text|Unique id of each attendance taken for student|
+|Title|Single line of text|No need to create this column as it will be provided by default in SharePoint list. Unique id of each attendance taken for student|
 |LessonId|Single line of text|Unique id of lesson|
 |LessonDate|Date|Lesson date|
 |Attendance|Single line of text|Attendance for each student i.e. Present, Absent, Late or Excused|
