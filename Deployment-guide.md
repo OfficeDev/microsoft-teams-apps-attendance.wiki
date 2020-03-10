@@ -8,8 +8,7 @@ To begin, you will need:
 - Office 365
 - A copy of the Attendance app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp/AttendanceApp.zip)
 
-  
-**Step 1:**  **Create New Team**
+## Step 1: Create New Team
 
 Please ignore this step if you already have a Team of staff members. You can continue with Step 2 to create SharePoint lists associated with Team.  
 
@@ -24,7 +23,7 @@ Please ignore this step if you already have a Team of staff members. You can con
 8. Once Team created successfully and a new SharePoint site with same name also gets created.
 9. Enter the SharePoint URL [https://<"tenant">.sharepoint.com/_layouts/15/sharepoint.aspx](https://<tenant>.sharepoint.com/_layouts/15/sharepoint.aspx) in a browser and login using your SharePoint credentials. Check here and you will be able to see the SharePoint site of the same name.
 
-**Step 2: Create SharePoint List**
+## Step 2: Create SharePoint List
 
 Navigate to SharePoint site and follow below steps to add new SharePoint list: 
 
@@ -68,7 +67,7 @@ Navigate to SharePoint site and follow below steps to add new SharePoint list:
 |StudentName|Single line of text|Student name of the particular class|
 |ClassName|Single line of text|Name of the class|
 
-**Step 3: Create Azure Active Directory security group of teachers**
+## Step 3: Create Azure Active Directory security group of teachers
 
 Please note that this is an optional step and if you wish to add teachers manually in SharePoint then continue with step 4. This will ease the trouble of adding teachers manually and uses Office license to differentiate staff members vs students. 
 
@@ -89,7 +88,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 
 5. Take a note of the group name as it will be needed further steps.
 
-**Step 4: Giving Permission to SharePoint List**
+## Step 4: Giving Permission to SharePoint List
 
 1. In SharePoint site and click on Settings icon in the side header and then click on **Site permissions**.
 2. Next, click on **Advanced Permissions settings**
@@ -99,7 +98,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 
 [[/Images/AddTeachersGroupImg.PNG|addTeacherAlias]]
 
-**Step 5: Import Package in Power Apps using zip file**
+## Step 5: Import Package in Power Apps using zip file
 
 1. Navigate to Power Apps. [Click here](https://make.powerapps.com)
 2. Click on Apps in the left side pane and click on Import canvas app
@@ -128,7 +127,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 
 17. Click on Import button at the bottom of the page.
   
-**Step 6: Edit Data source**
+## Step 6: Edit Data source
 
 1. Click on **Open app** link when zip package is successfully imported. You will be redirected to Power Apps portal.
 
@@ -167,7 +166,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 5. Now select AttendanceRecord as List Name which you have created in step 2.
 6. Repeat the same step for another flow (ExportStudent).
   
-**Step 7: Share Power App**
+## Step 7: Share Power App
 
 1. Admin needs to share the app to all individuals who will be using the app.
 
@@ -181,7 +180,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 
 5. Enter the group name meant for teachers in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Attendance app. 
 
-**Step 8: Share Flow**
+## Step 8: Share Flow
 
 1. Admin needs to share all the flows as well to all the teachers who will be using the app.
 
@@ -202,7 +201,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 7. Repeat the same steps for **ExportStudent** flow.
  
 
-**Step 9: Export Teams Package**
+## Step 9: Export Teams Package
 
 1. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
 
@@ -214,7 +213,7 @@ _TIP : Please provide the GroupName in double quotes if the name contains spaces
 
 4. Click on Download App in the popup to download a zip package.
 
-**Step 10: Adding app to teams**
+## Step 10: Adding app to teams
 1. Go to Teams > Apps (in the left menu) > Upload a Custom App.
 2. Select the downloaded zip package from the previous step.
 3. Click on Add > Add to a team in the popup.
