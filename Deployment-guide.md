@@ -73,7 +73,7 @@ Please note that this is an optional step and if you wish to add teachers manual
 
 1. To run the PowerShell script, the user must be the admin of the Azure account to create or delete group, add or remove users in the group.
 
-2. Open the file **Create-Teachers-ADGroup.ps1** file in PowerShell Administrator mode by providing its path (admin can download the PowerShell script inside **Scripts** of the repository).
+2. Open the file [Create-Teachers-ADGroup.ps1](https://raw.githubusercontent.com/OfficeDev/microsoft-teams-apps-attendance/master/Script/Create-Teachers-ADGroup.ps1) file in PowerShell Administrator mode by providing its path (admin can download the PowerShell script inside **Scripts** of the repository).
 
 3. Admin has to provide 3 parameters before running the PowerShell file as below:
 	 - GroupName 
