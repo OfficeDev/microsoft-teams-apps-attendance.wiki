@@ -42,11 +42,11 @@ If the attendance app needs to be shared with the staff members who are a part o
 
 1. Get the group details using the below command. In the output, ensure the **property**** SecurityEnabled **is set to** True**:
 
-    `Get-AzureADGroup -ObjectId \&lt;ObjectID\> | select \*`
+    `Get-AzureADGroup -ObjectId <ObjectID> | select *`
 
 1. If the Security enabled is set to False, use the below command to reset the value to **True** and press **enter**
 
-    `Set-AzureADGroup -ObjectId \&lt;ObjectID> -SecurityEnabled $True`
+    `Set-AzureADGroup -ObjectId <ObjectID> -SecurityEnabled $True`
 
     [[/Images/SetAzureAdInPs.png|Set Azure AD group in PowerShell]]
 
@@ -66,13 +66,13 @@ Data for the attendance app is stored in SharePoint lists. The flows in the pack
 
 4. Add a SharePoint connection for the new flow by selecting the  **Select during import**  link and completing the form.
 
-   [[/Images/ImportPackage.png|Import Power Apps package]]
+   [[/Images/importpackage.png|Import Power Apps package]]
 
     Select **+ Create new**
 
     [[/Images/CreateNew.png|Create package as New]]
 
-1. Select **+**** New Connection** on the top
+1. Select **+ New Connection** on the top
 
     [[/Images/CreateNewConnection.png|Create new SharePoint connection]]
   
