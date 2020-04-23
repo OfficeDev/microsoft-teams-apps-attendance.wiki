@@ -1,227 +1,199 @@
-**Prerequisites**
+## Prerequisites
 
-To begin, you will need:
-  
-- Power Apps Studio
-- Power Automate
-- SharePoint
+- [Sign up](https://make.powerapps.com/?utm_source=padocs&amp;utm_medium=linkinadoc&amp;utm_campaign=referralsfromdoc) for Power Apps
+- You must have a valid SharePoint Online license and permission to create lists and store data for the apps
+- [Sign up](https://preview.flow.microsoft.com/en-us/) for Power Automate
 - Office 365
-- A copy of the Attendance app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp/AttendanceApp.zip)
+- A copy of the Attendance app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/CreateSharePointLists.zip)
 
-## Step 1: Create New Team
+## Step 1: Create a New Team for Staff Members
 
-Please ignore this step if you already have a Team of staff members. You can continue with Step 2 to create SharePoint lists associated with Team.  
+Create a Team on Microsoft Teams for staff members. Members of this team will have access to use the Attendance App (suggested team name: **Attendance** )
 
-1. Open Teams desktop app or open [https://teams.microsoft.com/go#](https://teams.microsoft.com/go#) 
-2. Click on the **Teams** tab in the left menu bar.
-3. Click on Join or create team button.
-4. Click on **Create team** button.
-5. We recommend to select **Staff** as Team type. 
-6. Add team details and hit **Next**.
-[[/Images/EnterTeamInformation.PNG|EnterTeamInformation]]
-7. Add all staff members. It is recommended to add only staff members who has authority to take attendance. 
-8. Once Team created successfully and a new SharePoint site with same name also gets created.
-9. Enter the SharePoint URL [https://<"tenant">.sharepoint.com/_layouts/15/sharepoint.aspx](https://<tenant>.sharepoint.com/_layouts/15/sharepoint.aspx) in a browser and login using your SharePoint credentials. Check here and you will be able to see the SharePoint site of the same name.
+1. Open Teams desktop app or open [https://teams.microsoft.com/go#](https://teams.microsoft.com/go)
+1. Select  **Teams**  tab in the left menu bar and click on **Join** or **create team** button.
+1. Click on  **Create Team**  button.
+1. Select  **Staff**  as Team type.
 
-## Step 2: Create SharePoint List
+     [[/Images/CreateStaffTeam.png|Create staff Team]]
 
-Navigate to SharePoint site and follow below steps to add new SharePoint list: 
+1. Add team name (suggested team name: **Attendance** ) and click **Next**
+1. Add all staff members. It is recommended to add only staff members who have the authority to take attendance.
+1. Once the Attendance Team is created successfully,  new SharePoint site with same name also gets created.
 
-1. Click on the new option on the left side of page and select List.
-  [[/Images/createnewlist.png|createnewlist]]
- 
-2. Add List name as **SessionMetaData (**Please use the name of the list and column name same as given here**)** and click on create. 
+## Step 2: Convert the Microsoft Teams created for attendance into a security enabled group
+
+If the attendance app needs to be shared with the staff members who are a part of the team created in the previous step, the Office 365 group must be converted to a security enabled group per the below steps. Once this step succeeds, any new staff member added to the Attendance Team will automatically have access to capture attendance using the app.
+
+1. Go to [Azure Portal](https://portal.azure.com/#home) > **Manage Azure Active Directory** > **Groups** (under Manage on the left side pane) > Select the appropriate **group** > Copy the **Object Id**.
+
+    [[/Images/ManageAADGroup.png|Manage Azure AD security group]]
+
+1. Open Windows PowerShell (confirm you are running as an **Administrator** )
+
+    [[/Images/PowerShellInAdmin.png|Run PowerShell in admin mode]]
+
+1. Install the [Azure AD PowerShell module](https://docs.microsoft.com/en-us/azure/active-directory/users-groups-roles/groups-settings-v2-cmdlets)
+1. Connect to Azure AD
+
+    `Connect-AzureAD`
+
+    [[/Images/ConnectToAzureAd.png|Manage Azure AD security group]]
+
+1. Get the group details using the below command. In the output, ensure the **property**** SecurityEnabled **is set to** True**:
+
+    `Get-AzureADGroup -ObjectId \&lt;ObjectID\> | select \*`
+
+1. If the Security enabled is set to False, use the below command to reset the value to **True** and press **enter**
+
+    `Set-AzureADGroup -ObjectId \&lt;ObjectID> -SecurityEnabled $True`
+
+    [[/Images/SetAzureAdInPs.png|Set Azure AD group in PowerShell]]
+
+## Step 3: Create SharePoint Lists
+
+Data for the attendance app is stored in SharePoint lists. The flows in the package will create the SharePoint lists to store attendance data.
+
+1. Open [Power Automate](https://preview.flow.microsoft.com/en-us/)
+1. Ensure that the environment belongs to your tenant
+ [[/Images/MyTenant.png|Check my tenant]]
   
-3. Add below columns under **SessionMetaData** list:
+1. Select  **My flows**  from the left navigation pane.
 
-|Name of Column|Type|Comment|
-|---|---|---|
-|Title|Single line of text|No need to create this column as it will be provided by default in SharePoint list. Unique value for each session|
-|ClassId|Single line of text|Microsoft Teams Team id of class|
-|LessonDate|Date|Lesson date|
-|StartTime|Single line of text|Start time of lesson|
-|EndTime|Single line of text|End time of lesson|
-|ClassName|Single line of text|Name of class|
-|TeacherEmailAlias|Single line of text|Email alias of teacher|
-|StartTimeNumber|Number|Start time in number to calculate lesson duration and comparison|
-|EndTimeNumber|Number|End time in number to calculate lesson duration and comparison|
+2. Select  **Import**  on the command bar.
 
-  [[/Images/AddColumn.png|AddColumn]]
+3. Upload the  [CreateSharePointLists.zip](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/CreateSharePointLists.zip)  package from the GitHub repository.
+
+4. Add a SharePoint connection for the new flow by selecting the  **Select during import**  link and completing the form.
+
+   [[/Images/ImportPackage.png|Import Power Apps package]]
+
+    Select **+ Create new**
+
+    [[/Images/CreateNew.png|Create package as New]]
+
+1. Select **+**** New Connection** on the top
+
+    [[/Images/CreateNewConnection.png|Create new SharePoint connection]]
   
-5. Repeat the steps to create a new list with name **AttendanceRecord**.
+2. Select SharePoint by clicking **+**
+    [[/Images/AddNewSharePoint.png|Add new SharePoint connection]]
 
-6. Add below columns under **AttendanceRecord** list:
+3. Select **Connect Directly (cloud-services)** and select **Create**
+    [[/Images/CreateCloudService.png|Create cloud service SharePoint connection]]
+4. Enter your credentials and a new SharePoint Connection will be listed.
+5. Go back to the previous tab on Automate and click on **Refresh list**.
 
-|Name Of Column|Type|Comment|
-|---|---|---|
-|Title|Single line of text|No need to create this column as it will be provided by default in SharePoint list. Unique id of each attendance taken for student|
-|LessonId|Single line of text|Unique id of lesson|
-|LessonDate|Date|Lesson date|
-|Attendance|Single line of text|Attendance for each student i.e. Present, Absent, Late or Excused|
-|StudentEmailId|Single line of text|Email id of student|
-|Notes|Single line of text|Note for each taken attendance|
-|AttendanceTakenBy|Single line of text|Teacher email id who took attendance|
-|ClassId|Single line of text|Microsoft Teams Team id of class|
-|StartTime|Single line of text|Start time of lesson|
-|EndTime|Single line of text|End time of lesson|
-|StudentName|Single line of text|Student name of the particular class|
-|ClassName|Single line of text|Name of the class|
+    [[/Images/RefreshList.png|Refresh connection]]
 
-## Step 3: Create Azure Active Directory security group of teachers
+1. Select your connection and click on **Save**.
+2. Next, create a new connection for **Office 365 users** by following similar steps.
+3. **Select during import** (for Office 365 users connection) **+ Create New > + New Connection > select **Office 365 users** (+) > create**.
+4. Go back to the previous tab on Automate and click on **Refresh list** , select your connection and click on Save button.
+5. Click Import button. Following a successful import, click Open flow.
 
-Please note that this is an optional step and if you wish to add teachers manually in SharePoint then continue with step 4. This will ease the trouble of adding teachers manually and uses Office license to differentiate staff members vs students. 
+    [[/Images/SuccessImport.png|Import package successful]]
 
-1. To run the PowerShell script, the user must be the admin of the Azure account to create or delete group, add or remove users in the group.
+1. Select **Run** on the top menu
 
-2. Open the file [Create-Teachers-ADGroup.ps1](https://raw.githubusercontent.com/OfficeDev/microsoft-teams-apps-attendance/master/Script/Create-Teachers-ADGroup.ps1) file in PowerShell Administrator mode by providing its path (admin can download the PowerShell script inside **Scripts** of the repository).
+   [[/Images/RunPowerApps.png|Run Power Apps]]
 
-3. Admin has to provide 3 parameters before running the PowerShell file as below:
-	 - GroupName 
-	 - GroupNickname
-	 - AccountSkuId (if you do not know the SKU id then please check https://docs.microsoft.com/en-us/powershell/module/msonline/get-msolaccountsku?view=azureadps-1.0). It will be something like 'M365EDU266848:M365EDU_A5_FACULTY'
+1. Click **Run Flow** after signing in
+2. Enter the Team Name (This should be the same as the name of the created staff team(in this case Attendance) and select **Run Flow.** Once the flow is successful, the SharePoint lists should be installed.
 
-4. Execute the script 
+    [[/Images/RunFlow.png|Run Power Automate]]
 
-`>  .\Create-Teachers-ADGroup.ps1 -groupName "Attendance staff" -groupNickName "AttedanceStaff" -accountSkuId "M365EDUXXXXX:M365EDU_A5_FACULTY"`
+1. This can be checked by navigating to the SharePoint site (Open the **Attendance** Team on Microsoft Teams > **Files** > **Open in SharePoint** ). The SharePoint lists would be added here.
 
-_TIP : Please provide the GroupName in double quotes if the name contains spaces._
+    [[/Images/OpenInSharePoint.png|Open in SharePoint]]
 
-5. Take a note of the group name as it will be needed further steps.
+## Step 4: Import Package in Power Apps using zip file
 
-## Step 4: Giving Permission to SharePoint List
-
-1. In SharePoint site and click on Settings icon in the side header and then click on **Site permissions**.
-2. Next, click on **Advanced Permissions settings**
-3. You will have three groups with different level of permissions. Open **Attendance App Members** List.
-4. Click on New and then click on Add users to this group.
-5. Add the group name meant for teachers in the popup and and click on Share.
-
-[[/Images/AddTeachersGroupImg.PNG|addTeacherAlias]]
-
-## Step 5: Import Package in Power Apps using zip file
-
-1. Navigate to Power Apps. [Click here](https://make.powerapps.com)
-2. Click on Apps in the left side pane and click on Import canvas app
-3. Import the [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp/AttendanceApp.zip) zip file 
+1. Navigate to [Power Apps](https://make.powerapps.com/).
+2. Click on **Apps** in the left side pane and click on **Import canvas app**
+3. Import the [**AttendanceApp.zip**](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp.zip) zip file
 4. Power App will redirect to details page.
-5. In package details page, click on **select during import** for SharePoint connection in **import setup** column. 
+5. In package details page, click on  **select during import**  for SharePoint connection in  **import setup**  column.
 
-  [[/Images/4_SelectDuringImport.PNG|selectNewConnectionImport]]
+    [[/Images/SelectDuringImport.png|Select app during import]]
 
-6. Click on **Create new** button in the popup. The page will open in a new browser tab.
+1. Click on  **Create new**  button in the popup. The page will open in a new browser tab.
 
-  [[/Images/5_CreateAConnection.PNG|CreateNewDatasources_1]]
+    [[/Images/CreateNewAppConnection.png|Create new Power Apps connection]]
 
-7. Click on **Create a connection** button.
-8. You will be able to see the list of available connections. Click on **+** for SharePoint connection.
-9. Check **Connect directly (Cloud services)** option in the popup and click and on **Create** button.
-10. Login to confirm complete connection set up.
-11. Navigate back to the **import package** tab. Once the connection is created, you will be able to see the connection in the Import setup dialog.
-12. If you are not able to see the SharePoint connection, click on **Refresh List** button in the dialog.
-13. Click on the connection name to select it and then click on Save.
-14. You will be able to see that SharePoint is connected to your tenant.
-15. Repeat the steps from #5 for One Drive for Business connection.
-16. You will be able to see One Drive and SharePoint connection imported in your tenant.
+1. Click on  **Create a connection**  button.
+2. You will be able to see the list of available connections. Click on  **+**  for SharePoint connection.
+3. Check **Connect directly (Cloud services)** option in the popup and click and on  **Create**  button.
+4. Login to confirm complete connection set up.
+5. Navigate back to the  **import package**  tab. Once the connection is created, you will be able to see the connection in the Import setup dialog.
+6. If you are not able to see the SharePoint connection, click on  **Refresh List**  button in the dialog.
+7. Click on the connection name to select it and then click on Save.
+8. You will be able to see that SharePoint is connected to your tenant.
+9. Repeat the steps from #5 for One Drive for Business connection.
+10. You will be able to see One Drive and SharePoint connection imported in your tenant.
 
-[[/Images/12_AllConnectionsImported.PNG|AllConnectionsImported]]
+    [[/Images/ConnectOneDriveAndSp.png|Create new Power Apps connection]]
 
-17. Click on Import button at the bottom of the page.
-  
-## Step 6: Edit Data source
+1. Click on Import button at the bottom of the page.
 
-1. Click on **Open app** link when zip package is successfully imported. You will be redirected to Power Apps portal.
+## Step 5: Edit Data source
 
-[[|Images/13_PackageSuccessfullyImported.PNG|OpenPowerAppsList]]
-  
-2. Click on **Open** menu at the left side > **Power Apps** > Attendance App which you have imported.
-3. The app will request your permission to use all the listed data connections.
+1. Click on  **Open app**  link when zip package is successfully imported. You will be redirected to Power Apps portal.
 
-[[Images/13_AllowConsentPopup.PNG|AllowConsentPopup]]
-  
-4. Once the app opens, in the horizontal menu, click on **View** and select **Data sources**.
-5. Search for SharePoint and select it.
+1. Click on  **Open**  menu at the left side >  **Power Apps** > Attendance App which you have imported.
+2. The app will request your permission to use all the listed data connections.
 
- [[/Images/6_selectsharepoint.png|select SharePoint Data source]]
- 
-6. Enter the newly created SharePoint URL in pop-up window.
+    [[/Images/ConnectOneDriveAndSp.png|Connect One Drive and SharePoint permission]]
 
-[[/Images/SharepointDatasource_1.png|SharePointDatasource]]
+1. Once the app opens, in the horizontal menu, click on  **View**  and select  **Data sources**.
+2. Search for **SharePoint** and select it.
 
-7. Choose SessionMetadata, AttendanceRecord lists and select connect.
+    [[/Images/ConnectWithSharePoint.png|Connect with SharePoint from Power Apps]]
 
-[[/Images/chooseList.png|chooseCreatedList]]
-  
-*Edit Flow Data source*
+1. Enter the newly created **SharePoint URL** in pop-up window.
 
-1. Open https://preview.flow.microsoft.com
-2. Go to My Flows
+    [[/Images/SharePointUrl.png|Connect with SharePoint site URL flyout]]
 
-[[/Images/Editflow.png|Editflow]]
+1. Choose SessionMetadata, AttendanceRecord lists and select connect.
 
-3. Select the flows (ExportAll, ExportStudent) connected to Power Apps. Go to the flow (ExportAll) and click on edit.
+    [[/Images/chooseList.png|Choose list]]
 
-4. Now change the site address to new SharePoint site which you have created in step 1.
-[[/Images/15_EditFlow.PNG|ChangeSiteAddress]]
+1. Publish the app by selecting **Save** on the file menu (on the left edge), and then select **Publish**.
 
-5. Now select AttendanceRecord as List Name which you have created in step 2.
-6. Repeat the same step for another flow (ExportStudent).
-  
-## Step 7: Share Power App
+## Step 5: Edit Flow Data source
+
+1. Open [Power Automate](https://preview.flow.microsoft.com/en-us/)
+
+    [[/Images/Editflow.png|Edit Power Automate]]
+
+1. Select the flows (ExportAll, ExportStudent) connected to Power Apps. Go to the flow (ExportAll) and click on edit.
+
+    Now change the site address to new SharePoint site which you have created in step 2.
+
+1. Now select AttendanceRecord as List Name which you have created in step 2. Save the flow
+
+    [[/Images/GetItems.png|Get Items]]
+
+1. Repeat the same step for another flow (ExportStudent).
+
+## Step 6: Share Power Apps
 
 1. Admin needs to share the app to all individuals who will be using the app.
-
 2. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
-
 3. Go to Apps menu in the left menu bar and you will be able to see the app you have imported.
 
-[[/Images/16_ShareApp.PNG|ImportedPowerAppView]]
+    [[/Images/EditPowerApps.png|Edit Power Apps]]
 
-4. Click on 3 dots (Options) for your app and click on Share.
+1. Click on 3 dots (Options) for your app and click on Share. The security enabled group created in Step 2 should be visible to add as below. **This is required to allow members to access the attendance app.**
 
-5. Enter the group name meant for teachers in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Attendance app. 
+    [[/Images/AllowMembers.png|Allow members]]
 
-## Step 8: Share Flow
+## Step 7: Adding Attendance App to Teams
 
-1. Admin needs to share all the flows as well to all the teachers who will be using the app.
+1. Go to the created Staff Team and click **+**
 
-2. Open [https://preview.flow.microsoft.com/en-us/](https://preview.flow.microsoft.com/en-us/)
+    [[/Images/AddToTeam.png|Add Power Apps to Teams]]
 
-3. Go to My Flows menu in the left menu bar and you will be able to see the flow you have imported.
+1. Choose **Power Apps** , **Attendance App** , and click **Save**. You will be able to see the app in the tab.
 
-  [[/Images/ShareFlow_1.PNG|ImportedFlows]]
-
-4. Click on 3 dots (Options) for your flow **Export All** and click on Share.
-
-5. Enter the teachers group name, it will show the group name in auto suggest box. Click on it.
-
-  [[/Images/ShareFlow_2.PNG|EnterTeacherGroupAlias]]
-
-6. You will be prompted to provide access to all the connections used in the flow. Click on **Ok** and the flow will be shared to the teacher group.
-
-7. Repeat the same steps for **ExportStudent** flow.
- 
-
-## Step 9: Export Teams Package
-
-1. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
-
-2. Go to Apps menu in the left menu bar and you will be able to see the app you have imported.
-
-3. Click on 3 dots (Options) for your app and click on Add to Teams.
-
-[[/Images/16_ShareApp.PNG|Add to Teams]]
-
-4. Click on Download App in the popup to download a zip package.
-
-## Step 10: Adding app to teams
-1. Go to Teams > Apps (in the left menu) > Upload a Custom App.
-2. Select the downloaded zip package from the previous step.
-3. Click on Add > Add to a team in the popup.
-4. Select the Staff team created in Step 1.
-5. Click on **Setup a tab**.
-
- [[/Images/5_SetUpTab.png|SetUpTab]]
- 
-6. The description for the app will be shown in the popup, click on Save. 
-7. You will be able to see the app in the tab.
-[[/Images/8_AddedTab.png|PowerAppAddedToTeams]]
+    [[/Images/TabInTeams.png|App pinned in Teams tab]]
