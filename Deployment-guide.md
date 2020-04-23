@@ -4,7 +4,7 @@
 - You must have a valid SharePoint Online license and permission to create lists and store data for the apps
 - [Sign up](https://preview.flow.microsoft.com/en-us/) for Power Automate
 - Office 365
-- A copy of the Attendance app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/CreateSharePointLists.zip)
+- A copy of the Attendance app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp.zip)
 
 ## Step 1: Create a New Team for Staff Members
 
