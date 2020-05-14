@@ -60,15 +60,15 @@ Data for the attendance app is stored in SharePoint lists. The flows in the pack
   
 1. Select  **My flows**  from the left navigation pane.
 
-2. Select  **Import**  on the command bar.
+1. Select  **Import**  on the command bar.
 
-3. Upload the  [CreateSharePointLists.zip](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/CreateSharePointLists.zip)  package from the GitHub repository.
+1. Upload the  [CreateSharePointLists.zip](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/CreateSharePointLists.zip)  package from the GitHub repository.
 
-4. Add a SharePoint connection for the new flow by selecting the  **Select during import**  link and completing the form.
+1. Add a SharePoint connection for the new flow by selecting the  **Select during import**  link and completing the form.
 
    [[/Images/importpackage.png|Import Power Apps package]]
 
-    Select **+ Create new**
+1. Select **+ Create new**
 
     [[/Images/CreateNew.png|Create package as New]]
 
@@ -76,32 +76,47 @@ Data for the attendance app is stored in SharePoint lists. The flows in the pack
 
     [[/Images/CreateNewConnection.png|Create new SharePoint connection]]
   
-2. Select SharePoint by clicking **+**
+1. Select SharePoint by clicking **+**
+
     [[/Images/AddNewSharePoint.png|Add new SharePoint connection]]
 
-3. Select **Connect Directly (cloud-services)** and select **Create**
+1. Select **Connect Directly (cloud-services)** and select **Create**
     [[/Images/CreateCloudService.png|Create cloud service SharePoint connection]]
-4. Enter your credentials and a new SharePoint Connection will be listed.
-5. Go back to the previous tab on Automate and click on **Refresh list**.
+1. Enter your credentials and a new SharePoint Connection will be listed.
+1. Go back to the previous tab on Automate and click on **Refresh list**.
 
     [[/Images/RefreshList.png|Refresh connection]]
 
 1. Select your connection and click on **Save**.
-2. Next, create a new connection for **Office 365 users** by following similar steps.
-3. **Select during import** (for Office 365 users connection) **+ Create New > + New Connection > select **Office 365 users** (+) > create**.
-4. Go back to the previous tab on Automate and click on **Refresh list** , select your connection and click on Save button.
-5. Click Import button. Following a successful import, click Open flow.
+
+1. Go back to the previous tab on Automate and click on **Refresh list** , select your connection and click on Save button.
+1. Click Import button. Following a successful import, click Open flow.
 
     [[/Images/SuccessImport.png|Import package successful]]
+
+1. Go to your Microsoft Teams – team that you created for the class, go to Files tab, click on Open in SharePoint button.
+
+    [[/Images/GetSharePointUrlFromTeams.png|Get SharePoint Teams URL]]
+
+1. Copy the site url from the new SharePoint site that opens up in new tab. For e.g. – “https://contoso.sharepoint.com/sites/classX”
+
+    [[/Images/CopySharePointUrlFromBrowser.png|Get SharePoint URL from browser]]
 
 1. Select **Run** on the top menu
 
    [[/Images/RunPowerApps.png|Run Power Apps]]
 
-1. Click **Run Flow** after signing in
-2. Enter the Team Name (This should be the same as the name of the created staff team(in this case Attendance) and select **Run Flow.** Once the flow is successful, the SharePoint lists should be installed.
+1. Click on Continue on the right side of the window.
 
-    [[/Images/RunFlow.png|Run Power Automate]]
+    [[/Images/CreatePackageScreen.png|Continue package]]
+
+1. On the next step , paste the Url copied in Step 19 above and click on **Run Flow**.
+
+    [[/Images/EnterSharePointUrl.png|Enter SharePoint URL]]
+
+1. Click on **Done**. Click refresh button to check if flow executed successfully. Once the flow is successful, the SharePoint lists should be installed.
+
+    [[/Images/RefreshSharePoint.png|]]
 
 1. This can be checked by navigating to the SharePoint site (Open the **Attendance** Team on Microsoft Teams > **Files** > **Open in SharePoint** ). The SharePoint lists would be added here.
 
@@ -110,10 +125,10 @@ Data for the attendance app is stored in SharePoint lists. The flows in the pack
 ## Step 4: Import Package in Power Apps using zip file
 
 1. Navigate to [Power Apps](https://make.powerapps.com/).
-2. Click on **Apps** in the left side pane and click on **Import canvas app**
-3. Import the [**AttendanceApp.zip**](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp.zip) zip file
-4. Power App will redirect to details page.
-5. In package details page, click on  **select during import**  for SharePoint connection in  **import setup**  column.
+1. Click on **Apps** in the left side pane and click on **Import canvas app**
+1. Import the [**AttendanceApp.zip**](https://github.com/OfficeDev/microsoft-teams-apps-attendance/blob/master/Package/AttendanceApp.zip) zip file
+1. Power App will redirect to details page.
+1. In package details page, click on  **select during import**  for SharePoint connection in  **import setup**  column.
 
     [[/Images/SelectDuringImport.png|Select app during import]]
 
@@ -122,15 +137,17 @@ Data for the attendance app is stored in SharePoint lists. The flows in the pack
     [[/Images/CreateNewAppConnection.png|Create new Power Apps connection]]
 
 1. Click on  **Create a connection**  button.
-2. You will be able to see the list of available connections. Click on  **+**  for SharePoint connection.
-3. Check **Connect directly (Cloud services)** option in the popup and click and on  **Create**  button.
-4. Login to confirm complete connection set up.
-5. Navigate back to the  **import package**  tab. Once the connection is created, you will be able to see the connection in the Import setup dialog.
-6. If you are not able to see the SharePoint connection, click on  **Refresh List**  button in the dialog.
-7. Click on the connection name to select it and then click on Save.
-8. You will be able to see that SharePoint is connected to your tenant.
-9. Repeat the steps from #5 for One Drive for Business connection.
-10. You will be able to see One Drive and SharePoint connection imported in your tenant.
+
+1. You will be able to see the list of available connections. Click on  **+**  for SharePoint connection.
+
+1. Check **Connect directly (Cloud services)** option in the popup and click and on  **Create**  button.
+1. Login to confirm complete connection set up.
+1. Navigate back to the  **import package**  tab. Once the connection is created, you will be able to see the connection in the Import setup dialog.
+1. If you are not able to see the SharePoint connection, click on  **Refresh List**  button in the dialog.
+1. Click on the connection name to select it and then click on Save.
+1. You will be able to see that SharePoint is connected to your tenant.
+1. Repeat the steps from #5 for One Drive for Business connection.
+1. You will be able to see One Drive and SharePoint connection imported in your tenant.
 
     [[/Images/ConnectOneDriveAndSp.png|Create new Power Apps connection]]
 
@@ -141,12 +158,12 @@ Data for the attendance app is stored in SharePoint lists. The flows in the pack
 1. Click on  **Open app**  link when zip package is successfully imported. You will be redirected to Power Apps portal.
 
 1. Click on  **Open**  menu at the left side >  **Power Apps** > Attendance App which you have imported.
-2. The app will request your permission to use all the listed data connections.
+1. The app will request your permission to use all the listed data connections.
 
     [[/Images/ConnectOneDriveAndSp.png|Connect One Drive and SharePoint permission]]
 
 1. Once the app opens, in the horizontal menu, click on  **View**  and select  **Data sources**.
-2. Search for **SharePoint** and select it.
+1. Search for **SharePoint** and select it.
 
     [[/Images/ConnectWithSharePoint.png|Connect with SharePoint from Power Apps]]
 
@@ -190,10 +207,14 @@ Data for the attendance app is stored in SharePoint lists. The flows in the pack
 
 ## Step 7: Adding Attendance App to Teams
 
-1. Go to the created Staff Team and click **+**
+1. Select the imported app, click on Add to Teams and then click on "Download App" to download the app
+
+1. Go to the created Staff Team and click **+**. You can find detail steps for embedding Power Apps [here](https://docs.microsoft.com/en-us/powerapps/maker/canvas-apps/embed-teams-app)
 
     [[/Images/AddToTeam.png|Add Power Apps to Teams]]
 
 1. Choose **Power Apps** , **Attendance App** , and click **Save**. You will be able to see the app in the tab.
 
     [[/Images/TabInTeams.png|App pinned in Teams tab]]
+
+1. [Optional] Teams Adminstrators can sideload the application for entire organization by uploading the zip package in Teams -> Apps (in the left menu) -> Upload a Custom App.
